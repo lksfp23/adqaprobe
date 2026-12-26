@@ -1,4 +1,4 @@
-name: Build Xposed APK
+﻿name: Build Xposed APK
 on:
   push:
     branches: [ main, master ]
@@ -11,12 +11,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
       - name: Build Debug APK
         run: |
           mkdir -p app/libs
-          curl -L -o app/libs/api-82.jar https://repo.maven.apache.org/maven2/de/robv/android/xposed/api/82/api-82.jar
-          ./gradlew assembleDebug
+          curl -fL -o app/libs/api-82.jar https://repo.maven.apache.org/maven2/de/robv/android/xposed/api/82/api-82.jar
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
