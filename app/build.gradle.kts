@@ -1,5 +1,5 @@
-plugins {
-    id("com.android.application")
+﻿plugins {
+    id("com.android.application") version "8.6.1"
 }
 
 android {
@@ -21,6 +21,6 @@ android {
 }
 
 dependencies {
-    // 必须用 compileOnly（只参与编译，不打进 APK）
+    // 蹇呴』鐢?compileOnly锛堝彧鍙備笌缂栬瘧锛屼笉鎵撹繘 APK锛?
     compileOnly("de.robv.android.xposed:api:82")
 }
